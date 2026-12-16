@@ -13,6 +13,8 @@
 
 ## Суулгах
 
+Apple silicon болон Intel Mac дээр ажиллана.
+
 1. [Releases](../../releases)-ээс `Bileg.zip` татаад задалж, `Bileg.app`-ыг Applications руу зөө.
 2. App notarize хийгдээгүй тул эхний удаа **System Settings → Privacy & Security → Open Anyway** дарна.
 

@@ -2,10 +2,12 @@
 # Builds Bileg.app (ad-hoc signed) without Xcode.
 set -e
 cd "$(dirname "$0")"
-swift build -c release
+# Universal: Apple silicon and Intel.
+for arch in arm64 x86_64; do swift build -c release --triple "$arch-apple-macosx13.0"; done
 rm -rf Bileg.app
 mkdir -p Bileg.app/Contents/MacOS
-cp "$(swift build -c release --show-bin-path)/Bileg" Bileg.app/Contents/MacOS/Bileg
+lipo -create -output Bileg.app/Contents/MacOS/Bileg \
+    .build/arm64-apple-macosx/release/Bileg .build/x86_64-apple-macosx/release/Bileg
 cat > Bileg.app/Contents/Info.plist <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
