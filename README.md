@@ -36,4 +36,11 @@ Apple silicon болон Intel-д зориулж build хийсэн. Intel Mac �
 
 Үс засуулах өдөр, суудал мэнгэ зэрэг зурхайн мэдээлэл ороогүй: найдвартай эх сурвалж хараахан алга.
 
+## More small Mac tools
+
+- [Mixi](https://github.com/4nand1/mixi): per-app volume
+- [TextCrop](https://github.com/4nand1/textcrop): copy text from anywhere on screen
+- [Shahagch](https://github.com/4nand1/shahagch): shrink files to fit an upload limit
+- [Usgeer](https://github.com/4nand1/usgeer): Mongolian amount in words
+
 MIT
