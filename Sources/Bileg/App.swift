@@ -1,3 +1,4 @@
+import ServiceManagement
 import SwiftUI
 
 private var gregorian: Calendar {
@@ -55,6 +56,9 @@ struct Panel: View {
                 Text($0).font(.caption).foregroundStyle(.red)
             }
             Divider()
+            Toggle("Mac асахад нээх", isOn: Binding(
+                get: { SMAppService.mainApp.status == .enabled },
+                set: { on in try? on ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister() }))
             Button("Гарах") { NSApp.terminate(nil) }
         }
         .padding(14)
