@@ -98,21 +98,30 @@ struct Panel: View {
     }
 }
 
+/// A menu bar label does not reliably receive view timers, so the date lives in an object.
+final class Clock: ObservableObject {
+    @Published var today = Date()
+
+    init() {
+        let timer = Timer(timeInterval: 30, repeats: true) { [weak self] _ in self?.today = Date() }
+        RunLoop.main.add(timer, forMode: .common)
+    }
+}
+
 struct BilegApp: App {
-    @State private var today = Date()
-    private let clock = Timer.publish(every: 60, on: .main, in: .common).autoconnect()
+    @StateObject private var clock = Clock()
 
     var body: some Scene {
         MenuBarExtra {
-            Panel(today: today)
+            Panel(today: clock.today)
         } label: {
-            Text(title).onReceive(clock) { today = $0 }
+            Text(title)
         }
         .menuBarExtraStyle(.window)
     }
 
     private var title: String {
-        let now = gregorian.dateComponents([.year, .month, .day], from: today)
+        let now = gregorian.dateComponents([.year, .month, .day], from: clock.today)
         let lunar = Lunar.day(year: now.year!, month: now.month!, day: now.day!)
         return "☾ \(lunar.day)"
     }
