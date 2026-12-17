@@ -58,6 +58,11 @@ func selftest() {
         let got = Lunar.holiday(year: 2026, month: month, day: day)
         check(got == name, "2026-\(month)-\(day) \(name) (got \(got ?? "none"))")
     }
+    // Independent list: qppstudio.net (2026-2036); 2028 also suray.mn.
+    let listed = [(2026, 2, 18), (2027, 2, 7), (2028, 2, 26), (2029, 2, 14), (2030, 2, 3), (2031, 2, 22),
+                  (2032, 2, 12), (2033, 1, 31), (2034, 2, 19), (2035, 2, 9), (2036, 2, 28)]
+    let off = listed.filter { Lunar.holiday(year: $0.0, month: $0.1, day: $0.2) != "Цагаан сар" || !Lunar.startsYear(julian: Lunar.julian(year: $0.0, month: $0.1, day: $0.2)) }
+    check(off.isEmpty, "Tsagaan Sar 2026-2036 vs independent list \(off)")
     check(Lunar.yearName(2026) == "улаан морь", "year name 2026")
     exit(failed ? 1 : 0)
 }
